@@ -1,7 +1,7 @@
 {
   "name": "wiz-spotify-connected",
   "version": "1.0.0",
-  "description": "A service to dance 😉 (change) your Wiz lights to playing Spotify music.",
+  "description": "A service to dance \ud83d\ude09 (change) your Wiz lights to playing Spotify music.",
   "keywords": [
     "Spotify",
     "Wiz",
@@ -15,11 +15,11 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "rimraf dist/ && tsc",
-    "dev": "concurrently \"npx tsc --watch\" \"nodemon -q dist/app.js\"",
+    "build": "node init && rimraf dist/ && tsc",
+    "dev": "node init && concurrently \"npx tsc --watch\" \"nodemon -q dist/app.js\"",
     "lint": "eslint . --fix --ext .js,.ts",
     "prepare": "sort-package-json && npm run build",
-    "start": "eslint && rimraf dist/ && tsc && node dist/app.js",
+    "start": "node init && eslint && rimraf dist/ && tsc && node dist/app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
@@ -29,6 +29,7 @@
     "got": "12.5.2",
     "inversify": "6.0.1",
     "node-cache": "5.1.2",
+    "node-fetch": "^3.3.2",
     "query-string": "7.1.1"
   },
   "devDependencies": {
